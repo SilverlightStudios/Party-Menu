@@ -32,8 +32,8 @@ export async function POST(req: NextRequest) {
 
     if (subs?.length) {
       // Dynamically import to avoid module-level VAPID initialization during build
-      const webpush = await import('web-push')
-      webpush.default.setVapidDetails(
+      const { setVapidDetails, sendNotification } = await import('web-push')
+      setVapidDetails(
         'mailto:' + (process.env.VAPID_EMAIL ?? 'host@partymenu.app'),
         vapidPublic,
         vapidPrivate
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
       await Promise.allSettled(
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (subs as any[]).map((sub) =>
-          webpush.default.sendNotification(
+          sendNotification(
             { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
             JSON.stringify({
               title: `New order from ${guestName}`,

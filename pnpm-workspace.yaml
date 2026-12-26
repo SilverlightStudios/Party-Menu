@@ -1,0 +1,5 @@
+# None of these packages needs its install script: each one ships a prebuilt binary
+# for every platform we use. `false` keeps the script blocked without failing installs.
+allowBuilds:
+  '@parcel/watcher': false
+  unrs-resolver: false
