@@ -2,7 +2,7 @@
 
 **A drinks menu for your house party. Guests order from their phone, and you see it on yours.**
 
-![Three phones: a pink and purple welcome screen, a menu of colourful drinks, and one drink opened with its ingredients and an order button](guest.png)
+![Three phones: a pink and purple welcome screen, a menu of colourful drinks, and one drink opened with its ingredients and an order button](https://github.com/user-attachments/assets/d349e863-5f30-4674-b026-83c7ef1b745b)
 
 You're hosting. Someone shouts from the sofa that they'd like "whatever you're having", someone else wants the pink one, and you've already forgotten both. With Party Menu, guests open your link, tap their name on the guest list and pick a drink. You see who wants what, and tick it off when you've made it.
 
@@ -17,7 +17,7 @@ There's no app to install and nothing to pay. It's your kitchen, but it feels li
 - **Run the bar.** The host sees each order as it comes in, and can get an alert on their phone.
 - **Make it your party.** Set the name, the welcome message, the colours, the guest list and the drinks.
 
-![Three phones on the host's side: incoming orders with a button to mark each one done, the guest list, and the drinks menu being edited](host.png)
+![Three phones on the host's side: incoming orders with a button to mark each one done, the guest list, and the drinks menu being edited](https://github.com/user-attachments/assets/87f9aa75-3483-4c46-bcaf-949bc1cc3151)
 
 ## Where it stands
 
