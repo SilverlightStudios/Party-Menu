@@ -1,78 +1,28 @@
 # Party Menu
 
-A mobile-first party menu app that lets guests scan a QR code, find themselves on the guest list, browse drinks, and place orders — while the host gets real-time notifications on their phone.
+**A drinks menu for your house party. Guests order from their phone, and you see it on yours.**
 
-## Features
+![Three phones: a pink and purple welcome screen, a menu of colourful drinks, and one drink opened with its ingredients and an order button](https://github.com/user-attachments/assets/d349e863-5f30-4674-b026-83c7ef1b745b)
 
-- **Guest flow** — Welcome screen → find yourself → profile photo → order drinks → poke guests 🔫
-- **Drink ordering** — PLP grid with confirmation sheet + custom drink requests
-- **Real-time** — Orders and pokes delivered instantly via Supabase Realtime
-- **Host dashboard** — Live order feed with Web Push notifications
-- **Admin panel** — Set up the party, guest list, and drink menu
+You're hosting. Someone shouts from the sofa that they'd like "whatever you're having", someone else wants the pink one, and you've already forgotten both. With Party Menu, guests open your link, tap their name on the guest list and pick a drink. You see who wants what, and tick it off when you've made it.
 
-## Tech Stack
+There's no app to install and nothing to pay. It's your kitchen, but it feels like a bar.
 
-- **Next.js 16** (App Router) + TypeScript
-- **SCSS Modules** — mobile-first, dark theme
-- **Supabase** — Postgres, Realtime, Storage, Auth
-- **Web Push API** — push notifications for the host
-- **Vercel** — deployment target
+## What you can do
 
-## Getting Started
+- **Order a drink.** Flick through the menu, open one to see what's in it, and tap to order. A little tray at the bottom shows what's on its way.
+- **Ask for something else.** If nothing appeals, type what you'd like instead.
+- **Poke people.** Pick another guest and give them a nudge. It has no purpose, and that's the point.
+- **Add a photo.** Guests can put a picture next to their name, or add themselves if you forgot them.
+- **Run the bar.** The host sees each order as it comes in, and can get an alert on their phone.
+- **Make it your party.** Set the name, the welcome message, the colours, the guest list and the drinks.
 
-### 1. Set up Supabase
+![Three phones on the host's side: incoming orders with a button to mark each one done, the guest list, and the drinks menu being edited](https://github.com/user-attachments/assets/87f9aa75-3483-4c46-bcaf-949bc1cc3151)
 
-Create a project at [supabase.com](https://supabase.com) and run the migration:
+## Where it stands
 
-```sql
--- In the Supabase SQL editor, run:
--- supabase/migrations/001_initial_schema.sql
-```
+Built in March 2026 and given a new look that August, but not online anywhere. Every screen here is the real app with a made-up party in it. To use it for real, it still needs a home on the web and a database behind it. Letting guests pick the music is written down as an idea, not built yet.
 
-Also create a `party-photos` storage bucket in Supabase (set to public).
+---
 
-### 2. Configure environment variables
-
-```bash
-cp .env.local.example .env.local
-```
-
-Fill in your keys in `.env.local`:
-
-```
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-
-# Generate with: pnpm dlx web-push generate-vapid-keys
-NEXT_PUBLIC_VAPID_PUBLIC_KEY=your-vapid-public-key
-VAPID_PRIVATE_KEY=your-vapid-private-key
-VAPID_EMAIL=host@yourparty.com
-```
-
-### 3. Run locally
-
-```bash
-pnpm install
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Routes
-
-| Route | Description |
-|---|---|
-| `/` | Guest onboarding — welcome + find yourself |
-| `/guest/[guestId]` | Guest profile + order/poke actions |
-| `/guest/[guestId]/drinks` | Drink menu (PLP) |
-| `/host` | Host live order dashboard |
-| `/admin/login` | Host magic-link login |
-| `/admin/setup/party` | Party configuration |
-| `/admin/setup/guests` | Guest list manager |
-| `/admin/setup/drinks` | Drink menu manager |
-| `/admin/orders` | Admin order overview |
-
-## Deploy
-
-Deploy to [Vercel](https://vercel.com) and set all environment variables in the Vercel dashboard. The QR code guests scan should point to your Vercel URL (`/`).
+<sub>Working on it? [How it's built](docs/DEVELOPMENT.md)</sub>
